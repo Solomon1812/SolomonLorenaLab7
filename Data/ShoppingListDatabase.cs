@@ -18,33 +18,33 @@ namespace SolomonLorenaLab7.Data
         {
             _database = new SQLiteAsyncConnection(dbPath);
             _database.CreateTableAsync<ShopList>().Wait();
-        }
-        public Task<List<ShopList>> GetShopListsAsync()
-        {
-            return _database.Table<ShopList>().ToListAsync();
-        }
-        public Task<ShopList> GetShopListAsync(int id)
-        {
-            return _database.Table<ShopList>()
-            .Where(i => i.ID == id)
-           .FirstOrDefaultAsync();
+            _database.CreateTableAsync<Product>().Wait();
+            _database.CreateTableAsync<ListProduct>().Wait();
+
         }
 
-        public Task<int> SaveShopListAsync(ShopList slist)
+        //Metode pentru ShopList
+        public Task<int> SaveProductAsync(Product product)
         {
-            if (slist.ID != 0)
+            if (product.ID != 0)
             {
-                return _database.UpdateAsync(slist);
+                return _database.UpdateAsync(product);
             }
             else
             {
-                return _database.InsertAsync(slist);
+                return _database.InsertAsync(product);
             }
         }
-        public Task<int> DeleteShopListAsync(ShopList slist)
+        public Task<int> DeleteProductAsync(Product product)
         {
-            return _database.DeleteAsync(slist);
+            return _database.DeleteAsync(product);
         }
+        public Task<List<Product>> GetProductsAsync()
+        {
+            return _database.Table<Product>().ToListAsync();
+        }
+
+
 
     }
 }
