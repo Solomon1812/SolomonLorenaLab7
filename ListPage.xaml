@@ -19,6 +19,7 @@
                     Text="Delete"
                     Clicked="OnDeleteButtonClicked"/>
         </Grid>
+        
     </StackLayout>  
 
 </ContentPage>
