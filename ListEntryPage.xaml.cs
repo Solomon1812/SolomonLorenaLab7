@@ -1,4 +1,5 @@
 namespace SolomonLorenaLab7;
+using SolomonLorenaLab7.Models;
 
 public partial class ListEntryPage : ContentPage
 {
