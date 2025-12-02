@@ -18,6 +18,13 @@ public partial class ShopPage : ContentPage
         await Navigation.PopAsync();
     }
 
+    async void OnDeleteButtonClicked(object sender, EventArgs e)
+    {
+        var shop = (Shop)BindingContext;
+        await App.Database.DeleteShopAsync(shop);
+        shop.ShopLists = await App.Database.GetShopsAsync();
+    }
+
     async void OnShowMapButtonClicked(object sender, EventArgs e)
     {
         var shop = (Shop)BindingContext;

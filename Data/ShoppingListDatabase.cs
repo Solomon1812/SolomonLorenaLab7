@@ -94,10 +94,12 @@ namespace SolomonLorenaLab7.Data
         }
 
 
+        //pentru lab 10 - pt shop
         public Task<List<Shop>> GetShopsAsync()
         {
             return _database.Table<Shop>().ToListAsync();
         }
+
         public Task<int> SaveShopAsync(Shop shop)
         {
             if (shop.ID != 0)
@@ -108,6 +110,11 @@ namespace SolomonLorenaLab7.Data
             {
                 return _database.InsertAsync(shop);
             }
+        }
+
+        public Task<int> DeleteShopAsync(Shop shop)
+        {
+            return _database.DeleteAsync(shop);
         }
 
 

@@ -29,7 +29,12 @@
                         MaximumWidthRequest="200"
                         Clicked="OnSaveButtonClicked" />
 
-                <Button Text="Show on Map" Grid.Column="1"
+                <Button Grid.Column="1"
+                        Text="Delete Product" MaximumWidthRequest="200"
+                        Clicked="OnDeleteButtonClicked"/>
+
+
+                    <Button Text="Show on Map" Grid.Column="1"
                         MaximumWidthRequest="200"
                         Clicked="OnShowMapButtonClicked"></Button>
 
