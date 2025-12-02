@@ -18,7 +18,7 @@ namespace SolomonLorenaLab7.Models
         public DateTime Date { get; set; }
 
 
-        [ForeignKey(typeof(Shop))]
+        [ForeignKey("ShopID")]
         public int ShopID { get; set; }
     }
 }
