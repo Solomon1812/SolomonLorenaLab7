@@ -5,7 +5,7 @@ public partial class ListPage : ContentPage
 {
 	public ListPage()
 	{
-		InitializeComponent();
+        InitializeComponent();
 	}
 
     async void OnSaveButtonClicked(object sender, EventArgs e)
